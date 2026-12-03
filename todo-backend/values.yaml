@@ -1,0 +1,9 @@
+# values.yaml: blanketten med de tomma rutorna som mallarna fyller i
+app:
+  name: todo-backend          # namnet på appen i Kubernetes
+  replicas: 1                 # antal kopior
+  port: 8000                  # luckan appen lyssnar på (samma som i Dockerfile)
+
+image:
+  repository: ghcr.io/bernhardrosenzweig/todo-backend   # adressen i hyllan
+  tag: 3dc0e27439b1c9e5c0d3bb6367b11c1611d452f1         # version, CI byter denna

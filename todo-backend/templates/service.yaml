@@ -1,0 +1,12 @@
+# templates/service.yaml: en fast adress inne i klustret som leder till appens kopior
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.app.name }}
+spec:
+  selector:
+    app: {{ .Values.app.name }}
+  ports:
+  - port: 80                                     # luckan andra använder
+    targetPort: {{ .Values.app.port }}           # luckan appen faktiskt lyssnar på
+  type: ClusterIP

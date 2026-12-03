@@ -1,0 +1,6 @@
+# Chart.yaml: visitkortet för receptet, Helm läser det först
+apiVersion: v2
+name: todo-backend            # receptets namn
+description: Todo-API som CI-roboten bygger
+version: 0.1.0                # receptets egen version
+appVersion: "1.0"             # appens version (bara en etikett)

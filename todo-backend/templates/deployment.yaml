@@ -1,0 +1,22 @@
+# templates/deployment.yaml: orderfilen som säger vad Kubernetes ska köra
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.app.name }}
+spec:
+  replicas: {{ .Values.app.replicas }}          # fylls i från values.yaml
+  selector:
+    matchLabels:
+      app: {{ .Values.app.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.app.name }}
+    spec:
+      imagePullSecrets:
+      - name: ghcr-pull                         # nyckeln som får hämta den privata imagen (skapas senare på VM:en)
+      containers:
+      - name: api
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        ports:
+        - containerPort: {{ .Values.app.port }} # luckan appen lyssnar på
