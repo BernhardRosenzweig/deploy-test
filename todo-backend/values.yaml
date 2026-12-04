@@ -6,4 +6,4 @@ app:
 
 image:
   repository: ghcr.io/bernhardrosenzweig/todo-backend   # adressen i hyllan
-  tag: 3dc0e27439b1c9e5c0d3bb6367b11c1611d452f1         # version, CI byter denna
+  tag: 70dfe442a563d44d63805e65b1880eaf40931fae
